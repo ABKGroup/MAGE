@@ -1,0 +1,13 @@
+{
+  "design": "ariane",
+  "design_dir": "${VLM_MP_ROOT}/designs/ariane/data",
+  "output_dir": "${VLM_MP_ROOT}/runs/ariane",
+  "eval_script": "${VLM_MP_ROOT}/designs/ariane/scripts/run_eval.sh",
+  "prompt_dir": "${VLM_MP_ROOT}/prompts",
+  "cmp_dir": "${VLM_MP_ROOT}/designs/ariane/ref_cmp",
+  "n": 3,
+  "channel_width": 34780,
+  "iterations": 5,
+  "top_n": 2,
+  "replication": [2, 1]
+}

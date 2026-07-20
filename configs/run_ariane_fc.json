@@ -1,0 +1,13 @@
+{
+  "design": "ariane",
+  "design_dir": "${VLM_MP_ROOT}/designs/ariane/data",
+  "output_dir": "${VLM_MP_ROOT}/runs/run1_ariane_fc",
+  "eval_script": "${VLM_MP_ROOT}/designs/ariane/scripts/run_eval.sh",
+  "prompt_dir": "${VLM_MP_ROOT}/prompts",
+  "cmp_dir": "/home/fetzfs_projects/VLM_MP/sakundu/NG45/ariane/fc_eval",
+  "n": 3,
+  "channel_width": 20,
+  "iterations": 5,
+  "top_n": 2,
+  "replication": [2, 1]
+}

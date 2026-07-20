@@ -1,0 +1,72 @@
+{
+  "description": "Knowledge corpus K for the MAGE macro-placement framework. Design papers describe the benchmark designs whose macros are placed; method papers and lecture notes provide macro-placement / floorplanning domain knowledge for retrieval.",
+  "documents": [
+    {
+      "file": "Ariane.pdf",
+      "title": "The Cost of Application-Class Processing: Energy and Performance Analysis of a Linux-ready 1.7GHz 64bit RISC-V Core in 22nm FDSOI Technology",
+      "authors": ["Florian Zaruba", "Luca Benini"],
+      "venue": "IEEE Transactions on VLSI Systems (arXiv:1904.05442)",
+      "year": 2019,
+      "category": "design",
+      "design": "ariane",
+      "summary": "Introduces Ariane, an open-source 64-bit single-issue in-order RV64GC RISC-V core, with a silicon-calibrated power/performance/efficiency analysis of application-class features (virtual memory, caches, privileged modes) in 22nm FDSOI. Macro-placement relevance: the design's macros are the SRAMs of the 4-way L1 instruction cache and 8-way L1 data cache; grouping cache-way macros by cache and keeping the I-cache group near the frontend and the D-cache group near the load/store unit follows the core's dataflow."
+    },
+    {
+      "file": "BlackParrot.pdf",
+      "title": "BlackParrot: An Agile Open-Source RISC-V Multicore for Accelerator SoCs",
+      "authors": ["Daniel Petrisko", "Farzam Gilani", "Mark Wyse", "Dai Cheol Jung", "Scott Davidson", "Paul Gao", "Chun Zhao", "Zahra Azad", "Sadullah Canakci", "Bandhav Veluri", "Tavio Guarino", "Ajay Joshi", "Mark Oskin", "Michael Bedford Taylor"],
+      "venue": "IEEE Micro (Agile and Open-Source Hardware theme)",
+      "year": 2020,
+      "category": "design",
+      "design": "bp",
+      "summary": "Presents BlackParrot, a Linux-capable, cache-coherent 64-bit RISC-V multicore for accelerator SoCs, built around tiled cores and modular interfaces under the principles Be Tiny, Be Modular, Be Friendly. Macro-placement relevance: the chip is a regular array of tiles (core tiles with L1 I/D caches, directory shard, and L2 slice; L2-extension, accelerator, and I/O tiles), so SRAM macros repeat per tile — placements should mirror the tile regularity, keeping each tile's cache and directory macros clustered with its logic and replicated consistently across tiles."
+    },
+    {
+      "file": "MemPool.pdf",
+      "title": "MemPool: A Shared-L1 Memory Many-Core Cluster with a Low-Latency Interconnect",
+      "authors": ["Matheus Cavalcante", "Samuel Riedel", "Antonio Pullini", "Luca Benini"],
+      "venue": "DATE (arXiv:2012.02973)",
+      "year": 2021,
+      "category": "design",
+      "design": "mempool",
+      "summary": "Describes MemPool, a 256-core RISC-V many-core cluster in which all cores share a large L1 scratchpad memory through a hierarchical low-latency interconnect, organized as tiles and groups with many SRAM banks. Macro-placement relevance: the floorplan is dominated by hundreds of identical scratchpad SRAM bank macros arranged hierarchically (banks within tiles, tiles within groups); the low-latency shared-L1 interconnect makes bank-to-core distance critical, favoring regular, hierarchy-preserving macro arrays with short, uniform routing to the interconnect."
+    },
+    {
+      "file": "TABLA.pdf",
+      "title": "TABLA: A Unified Template-based Framework for Accelerating Statistical Machine Learning",
+      "authors": ["Divya Mahajan", "Jongse Park", "Emmanuel Amaro", "Hardik Sharma", "Amir Yazdanbakhsh", "Joon Kyung Kim", "Hadi Esmaeilzadeh"],
+      "venue": "HPCA",
+      "year": 2016,
+      "category": "design",
+      "design": "tabla",
+      "summary": "Presents TABLA, a template-based FPGA accelerator generator for statistical machine-learning training expressed as stochastic gradient descent, producing accelerator designs from high-level ML specifications. Macro-placement relevance: the architecture is an array of processing units, each containing processing engines with local data/model buffer memories fed by a shared data buffer — so memory macros form uniform per-PE/PU arrays whose placement should keep each buffer adjacent to its compute engine and preserve the array's regular dataflow to the external-memory interface."
+    },
+    {
+      "file": "Hier-RTLMP.pdf",
+      "title": "Hier-RTLMP: A Hierarchical Automatic Macro Placer for Large-Scale Complex IP Blocks",
+      "authors": ["Andrew B. Kahng", "Ravi Varadarajan", "Zhiang Wang"],
+      "venue": "IEEE Transactions on CAD",
+      "year": 2024,
+      "category": "macro-placement-method",
+      "summary": "A multilevel physical-planning approach that exploits RTL hierarchy and dataflow to automatically place hundreds of macros in complex IP blocks, mimicking manual SoC floorplanning practice; implemented in OpenROAD. Key macro-placement ideas: cluster macros and standard cells by logical hierarchy and dataflow affinity, place clusters with simulated annealing at each hierarchy level, push macros to cluster peripheries to keep contiguous core area for standard cells, and honor halos/blockages — effective when peripheral stacking alone no longer fits the macro area."
+    },
+    {
+      "file": "HiDaP.pdf",
+      "title": "Multilevel Dataflow-Driven Macro Placement Guided by RTL Structure and Analytical Methods",
+      "authors": ["Alex Vidal-Obiols", "Jordi Cortadella", "Jordi Petit", "Marc Galceran-Oms", "Ferran Martorell"],
+      "venue": "IEEE Transactions on CAD",
+      "year": 2021,
+      "category": "macro-placement-method",
+      "summary": "Presents HiDaP, a multilevel macro-placement algorithm that infers dataflow affinity from the RTL hierarchy and uses slicing structures with an adaptive multiobjective cost (wirelength, timing, overlap) to outperform commercial placers and handcrafted floorplans on industrial designs. Key macro-placement ideas: divide the netlist into hierarchy blocks mixing macros and standard cells, weight block affinity by register latency and flow width of their connections, and place top-down with preferred locations from spectral/force-directed methods — showing dataflow-aware placement beats pure wirelength-driven approaches on pipeline-dominated designs."
+    },
+    {
+      "file": "Floorplanning_Lecture.pdf",
+      "title": "Floorplanning and Powerplanning (ECE260B / CSE241A, Winter 2021)",
+      "authors": ["Andrew B. Kahng", "adapted from a 2014 guest lecture by Nancy MacDonald (Broadcom)"],
+      "venue": "UCSD ECE260B / CSE241A course lecture",
+      "year": 2021,
+      "category": "lecture",
+      "summary": "Course lecture covering practical floorplanning and power-planning methodology from an industry perspective: die/core planning, IO planning, and power-grid design. Key macro-placement guidelines: place macros toward the core periphery to preserve contiguous standard-cell area, align and stack same-size macros into regular arrays, leave adequate channels between macro groups for routing and power straps, orient macro pins toward the core logic, and apply halos/keepouts to avoid congestion at macro corners."
+    }
+  ]
+}
